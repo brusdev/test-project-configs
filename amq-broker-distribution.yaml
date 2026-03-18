@@ -1,0 +1,30 @@
+name: AMQ Broker Distribution
+upstreamIssuesProjectKey: ARTEMIS
+upstreamIssuesServerType: JIRA
+upstreamIssuesServer: https://issues.apache.org/jira
+upstreamRepository: https://github.com/apache/artemis.git
+downstreamIssuesProjectKey: ENTMQBR
+downstreamIssuesServerType: JIRA
+downstreamIssuesServer: https://uat-3-2-redhat.atlassian.net
+downstreamRepository: https://github.com/brusdev/test-artemis.git
+checkCommand: 'mvn --show-version --activate-profiles=dev --define=skipTests=true clean package'
+checkTestCommand: 'mvn --show-version --activate-profiles=dev,tests --define=surefire.failIfNoSpecifiedTests=false --define=test=${TEST}  --define=sts-http-host=${HOSTIP} --define=webdriver.remote.server=http://selenium-grid-service.jenkins-csb-amq-broker.svc.cluster.local:4444/wd/hub --define=artemis.console.index.logo.image=/images/amq-broker-logo.svg --define=artemis.console.login.brand.image=/redhat-branding/plugin/img/Logo-RedHat-A-Reverse-RGB.png clean package'
+targetReleaseFormat: "AMQ %d.%d.%d.GA"
+streamTemplate:
+  name: ${RELEASE_MAJOR}.${RELEASE_MINOR}
+  enabled: false
+  longTermSupport: false
+  mode: UPDATING
+  assignee: null
+  release: ${RELEASE_MAJOR}.${RELEASE_MINOR}.0.CR1
+  upstreamBranch: main
+  downstreamBranch: amq-broker-${RELEASE_MAJOR}.${RELEASE_MINOR}
+streams:
+  - name: 7.13
+    enabled: true
+    longTermSupport: true
+    mode: UPDATING
+    assignee: dbruscin
+    release: 7.13.4.CR3
+    upstreamBranch: main
+    downstreamBranch: amq-broker-7.13
